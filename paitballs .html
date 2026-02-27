@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>paintballs.cz – Production of Paintballs</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg-dark:#0b0d12;
+  --bg-section:#111521;
+  --card:#0f1320;
+  --accent:#00e5ff;
+  --accent2:#ff5a1f;
+  --text:#ffffff;
+  --text-soft:#b5bcc6;
+  --stroke:rgba(255,255,255,.10);
+  --glow: 0 0 25px rgba(0,229,255,.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Montserrat',sans-serif;
+  background:radial-gradient(1200px 700px at 80% -10%, rgba(0,229,255,.18), transparent 60%),
+             radial-gradient(900px 600px at 10% 0%, rgba(255,90,31,.14), transparent 55%),
+             var(--bg-dark);
+  color:var(--text);
+  line-height:1.65;
+}
+
+.container{width:90%;max-width:1200px;margin:auto;}
+
+/* ===== HERO ===== */
+
+.hero{
+  min-height:95vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* ✅ už žádný obrázek v pozadí – jen atmosféra */
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(900px 600px at 15% 30%, rgba(0,229,255,.22), transparent 60%),
+    radial-gradient(900px 600px at 85% 40%, rgba(255,90,31,.18), transparent 60%),
+    linear-gradient(120deg, rgba(0,0,0,.78), rgba(0,0,0,.55));
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  background:
+    radial-gradient(circle at 25% 35%, rgba(0,229,255,.22), transparent 45%),
+    radial-gradient(circle at 65% 55%, rgba(255,90,31,.16), transparent 45%);
+  mix-blend-mode:screen;
+  pointer-events:none;
+  animation:heroPulse 7s ease-in-out infinite;
+}
+
+@keyframes heroPulse{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(10px) scale(1.02)}
+}
+
+/* ✅ 2 sloupce: text vlevo, obrázek vpravo */
+.hero-inner{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap:42px;
+  align-items:center;
+  width:100%;
+}
+
+.hero-content{
+  max-width:760px;
+}
+
+.hero h1{
+  font-size:clamp(2.4rem, 5vw, 4.1rem);
+  font-weight:800;
+  margin-bottom:18px;
+  line-height:1.05;
+  letter-spacing:-.02em;
+  text-shadow: 0 10px 40px rgba(0,0,0,.6);
+}
+
+.hero p{
+  font-size:1.15rem;
+  color:rgba(255,255,255,.82);
+  margin-bottom:30px;
+  max-width:640px;
+}
+
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  align-items:center;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:16px 34px;
+  border-radius:999px;
+  font-weight:700;
+  text-decoration:none;
+  transition:.25s ease;
+  border:1px solid transparent;
+  letter-spacing:.01em;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg, var(--accent2), #ff7a4d);
+  color:white;
+  box-shadow: 0 18px 45px rgba(255,90,31,.25);
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  filter:saturate(1.05);
+  box-shadow: 0 22px 60px rgba(255,90,31,.35), var(--glow);
+}
+
+.btn-ghost{
+  background:rgba(255,255,255,.08);
+  color:var(--text);
+  border-color:rgba(255,255,255,.14);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover{
+  background:rgba(255,255,255,.12);
+  transform:translateY(-2px);
+}
+
+.hero-stats{
+  margin-top:26px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.stat{
+  padding:12px 14px;
+  border-radius:16px;
+  background:rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.10);
+  backdrop-filter: blur(8px);
+  min-width:180px;
+}
+
+.stat .label{color:var(--text-soft); font-size:.92rem}
+.stat .value{font-weight:800; margin-top:2px}
+.stat .value span{color:var(--accent)}
+
+/* ✅ HERO obrázek doprava (neroztažený) */
+.hero-media{
+  position:relative;
+  justify-self:end;
+  width:min(520px, 42vw);
+}
+
+.hero-media::before{
+  content:"";
+  position:absolute;
+  inset:-18px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(0,229,255,.18), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(255,90,31,.16), transparent 60%);
+  filter:blur(22px);
+  z-index:0;
+}
+
+.hero-media img{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 28px 70px rgba(0,0,0,.65));
+}
+
+/* ===== Sections ===== */
+
+section{padding:100px 0}
+.section-dark{background:linear-gradient(180deg, rgba(255,255,255,.03), transparent 45%), var(--bg-section)}
+.section-title{
+  text-align:center;
+  font-size:clamp(2rem, 3vw, 2.7rem);
+  font-weight:800;
+  margin-bottom:60px;
+  letter-spacing:-.02em;
+}
+
+/* ===== About ===== */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:60px;
+  align-items:center;
+}
+
+.about-text h2{
+  font-size:2.4rem;
+  font-weight:800;
+  margin-bottom:18px;
+}
+
+.about-text p{
+  margin-bottom:14px;
+  color:rgba(255,255,255,.78);
+}
+
+.highlight{color:var(--accent); font-weight:700;}
+
+.badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.85);
+  font-weight:700;
+  font-size:.95rem;
+}
+
+.product-img{position:relative;}
+.product-img::before{
+  content:"";
+  position:absolute;
+  inset:-14px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(0,229,255,.20), transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba(255,90,31,.18), transparent 55%);
+  filter:blur(20px);
+  z-index:0;
+}
+
+.product-img img{
+  position:relative;
+  width:100%;
+  height:360px;
+  object-fit:cover;
+  object-position:center;
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 25px 70px rgba(0,0,0,.65);
+  z-index:1;
+  transform:translateZ(0);
+}
+
+/* ===== PRICE LIST (WITH TOGGLE) ===== */
+
+.price-wrap{max-width:1100px;margin:0 auto;}
+
+.price-lead{
+  text-align:center;
+  max-width:880px;
+  margin: -36px auto 44px;
+  color:rgba(255,255,255,.78);
+}
+
+.price-grid{
+  display:grid;
+  grid-template-columns:repeat(12, 1fr);
+  gap:18px;
+}
+
+.price-card{
+  grid-column: span 6;
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 18px 60px rgba(0,0,0,.45);
+  position:relative;
+  overflow:hidden;
+}
+
+.price-card::before{
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(0,229,255,.14), transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(255,90,31,.10), transparent 42%);
+  filter:blur(24px);
+  pointer-events:none;
+}
+
+.price-head{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:14px;
+}
+
+.price-head h3{
+  font-size:1.15rem;
+  font-weight:900;
+  letter-spacing:.01em;
+  margin:0;
+}
+
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:flex-end;
+}
+
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.85);
+  font-weight:800;
+  font-size:.82rem;
+  position:relative;
+}
+
+.chip .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);}
+
+.chip.hot{
+  background:rgba(0,229,255,.10);
+  border-color:rgba(0,229,255,.22);
+}
+.chip.hot .dot{background:var(--accent);}
+
+.chip.orange{
+  background:rgba(255,90,31,.10);
+  border-color:rgba(255,90,31,.20);
+}
+.chip.orange .dot{background:var(--accent2);}
+
+.chip.is-toggle{cursor:pointer;user-select:none;outline:none;}
+.chip.is-toggle:focus{outline:2px solid rgba(0,229,255,.35);outline-offset:2px;}
+.chip.is-toggle:not(.active){opacity:.65;}
+
+.price-lines{position:relative;display:grid;gap:12px;margin-top:10px;}
+
+.line{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  padding:12px 14px;
+  border-radius:16px;
+  background:rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.10);
+}
+
+.line .name{font-weight:900;color:rgba(255,255,255,.92);}
+.line .meta{color:var(--text-soft);font-size:.92rem;margin-top:3px;}
+.line .price{font-weight:900;white-space:nowrap;}
+.line .price small{
+  display:block;
+  color:var(--text-soft);
+  font-weight:800;
+  font-size:.82rem;
+  margin-top:2px;
+  text-align:right;
+}
+
+.line.is-hidden{display:none;}
+
+.note-box{
+  grid-column: span 12;
+  margin-top:6px;
+  padding:16px 18px;
+  border-radius:18px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.10);
+  color:rgba(255,255,255,.80);
+}
+
+.note-box b{color:var(--accent)}
+.note-list{
+  margin-top:10px;
+  display:grid;
+  gap:6px;
+  color:rgba(255,255,255,.78);
+  font-size:.95rem;
+}
+
+/* ===== Gallery ===== */
+
+.gallery-wrap{position:relative;}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
+}
+
+.gallery-card{
+  position:relative;
+  border-radius:20px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.10);
+  transform:translateZ(0);
+}
+
+.gallery-card a{display:block;position:relative;overflow:hidden;}
+
+.gallery-card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  transform:scale(1.01);
+  transition:transform .5s ease;
+  display:block;
+  filter:saturate(1.05) contrast(1.05);
+}
+
+.gallery-card:hover img{transform:scale(1.12);}
+
+.gallery-overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  padding:16px;
+  background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.78));
+  opacity:0;
+  transition:.25s ease;
+}
+.gallery-card:hover .gallery-overlay{opacity:1;}
+.gallery-overlay .hint{color:rgba(255,255,255,.85);font-weight:700;}
+
+.gallery-card{opacity:0;transform:translateY(16px);}
+.gallery-card.loaded{
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity .55s ease, transform .55s ease;
+}
+
+.gallery-skeletons{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
+}
+
+.skeleton{
+  height:260px;
+  border-radius:20px;
+  background:linear-gradient(90deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,.10) 50%, rgba(255,255,255,.06) 100%);
+  background-size:200% 100%;
+  animation:shimmer 1.2s infinite linear;
+  border:1px solid rgba(255,255,255,.10);
+}
+
+@keyframes shimmer{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+
+/* ===== Contact ===== */
+
+.contact-grid{
+  max-width:980px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  align-items:stretch;
+}
+
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:20px;
+  padding:28px;
+  box-shadow:0 18px 60px rgba(0,0,0,.45);
+}
+
+.card h3{
+  font-size:1.2rem;
+  font-weight:900;
+  letter-spacing:.01em;
+  margin-bottom:14px;
+}
+
+.contact-list{display:grid;gap:12px;color:rgba(255,255,255,.85);}
+.row{display:flex;gap:12px;align-items:flex-start;}
+
+.pill{
+  min-width:44px;height:44px;border-radius:14px;
+  display:grid;place-items:center;
+  background:rgba(0,229,255,.10);
+  border:1px solid rgba(0,229,255,.20);
+  font-weight:900;color:var(--accent);
+}
+
+.row .text small{display:block;color:var(--text-soft);margin-top:2px;}
+.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+
+.copy{display:inline-flex;gap:10px;align-items:center;}
+
+.copy button{
+  cursor:pointer;
+  border:none;
+  padding:10px 12px;
+  border-radius:14px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  color:var(--text);
+  font-weight:800;
+  transition:.2s ease;
+}
+
+.copy button:hover{background:rgba(255,255,255,.12);transform:translateY(-1px);}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:22px;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,.72);
+  border:1px solid rgba(255,255,255,.14);
+  padding:12px 14px;
+  border-radius:999px;
+  color:rgba(255,255,255,.9);
+  backdrop-filter: blur(10px);
+  display:none;
+  z-index:2000;
+}
+
+.footer{
+  background:#07080c;
+  padding:42px 0;
+  text-align:center;
+  color:var(--text-soft);
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(34px);
+  transition:.85s cubic-bezier(.2,.8,.2,1);
+}
+.reveal.active{opacity:1;transform:translateY(0);}
+
+/* ===== Lightbox ===== */
+
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.92);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+  padding:30px;
+}
+
+.lightbox.active{display:flex}
+
+.lightbox-inner{
+  position:relative;
+  max-width:min(1200px, 95vw);
+  width:100%;
+}
+
+.lightbox img{
+  width:100%;
+  max-height:85vh;
+  object-fit:contain;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 25px 80px rgba(0,0,0,.75);
+}
+
+.lb-controls{position:absolute;inset:0;pointer-events:none;}
+
+.lb-btn{
+  pointer-events:auto;
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:52px;height:52px;border-radius:18px;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.16);
+  color:var(--text);
+  font-weight:900;
+  cursor:pointer;
+  transition:.2s ease;
+  user-select:none;
+}
+
+.lb-btn:hover{background:rgba(255,255,255,.14);transform:translateY(-50%) scale(1.03)}
+.lb-prev{left:-10px}
+.lb-next{right:-10px}
+.lb-close{position:absolute;top:-14px;right:-14px;transform:none;width:48px;height:48px;border-radius:16px;}
+
+/* ===== Floating nav ===== */
+
+.side-nav{
+  position:fixed;
+  right:22px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  z-index:100;
+}
+
+.side-nav a{
+  text-decoration:none;
+  padding:10px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  color:rgba(255,255,255,.82);
+  font-weight:800;
+  font-size:.92rem;
+  backdrop-filter: blur(10px);
+  transition:.2s ease;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.side-nav a .dot{
+  width:10px;height:10px;border-radius:50%;
+  background:rgba(255,255,255,.30);
+  transition:.2s ease;
+}
+
+.side-nav a:hover{transform:translateX(-2px);background:rgba(255,255,255,.10);}
+
+.side-nav a.active{
+  background:linear-gradient(135deg, rgba(0,229,255,.18), rgba(255,90,31,.12));
+  border-color:rgba(0,229,255,.22);
+  box-shadow: var(--glow);
+  color:var(--text);
+}
+
+.side-nav a.active .dot{
+  background:var(--accent2);
+  box-shadow:0 0 18px rgba(255,90,31,.45);
+}
+
+/* ===== Responsive ===== */
+
+@media(max-width:980px){
+  .about-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .price-card{grid-column:span 12}
+}
+
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:28px;}
+  .hero-media{justify-self:start;width:min(520px, 88vw);}
+}
+
+@media(max-width:900px){
+  .side-nav{display:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="side-nav" aria-label="Rychlá navigace">
+  <a href="#top" data-target="top"><span class="dot"></span> Úvod</a>
+  <a href="#vyroba" data-target="vyroba"><span class="dot"></span> Výroba</a>
+  <a href="#cenik" data-target="cenik"><span class="dot"></span> Ceník</a>
+  <a href="#galerie" data-target="galerie"><span class="dot"></span> Galerie</a>
+  <a href="#kontakt" data-target="kontakt"><span class="dot"></span> Kontakt</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container reveal hero-inner">
+    <!-- LEFT: text -->
+    <div class="hero-content">
+      <h1>Výroba kuliček<br>0.68 &amp; 0.50cal</h1>
+      <p>Profesionální výroba pro komerční hřiště. ECO materiály, stabilní kvalita, paletové dodávky.</p>
+
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn btn-primary">Kontaktovat nás</a>
+        <a href="#galerie" class="btn btn-ghost">Mrknout na výrobu</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="label">Minimální odběr</div>
+          <div class="value"><span>25</span> krabic / paleta</div>
+        </div>
+        <div class="stat">
+          <div class="label">Materiál</div>
+          <div class="value"><span>100%</span> ECO</div>
+        </div>
+        <div class="stat">
+          <div class="label">Ráže</div>
+          <div class="value"><span>0.68</span> &amp; <span>0.50</span> cal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: image -->
+    <div class="hero-media" aria-hidden="true">
+      <img src="https://paintballs.cz/wp-content/uploads/2021/02/GATLING-68cal.png" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="vyroba" class="section-dark">
+  <div class="container about-grid reveal">
+    <div class="about-text">
+      <h2>Paintballs.cz</h2>
+      <p>Zabýváme se výrobou paintballových kuliček ráže <span class="highlight">68</span> a <span class="highlight">50cal</span>.</p>
+      <p>Používáme pouze <span class="highlight">100% ECO materiály</span>.</p>
+      <p>Tvrdost skořápky a směs barevné náplně optimalizována pro komerční hřiště.</p>
+      <p><strong>Minimální odběr:</strong> paleta 25 krabic.</p>
+
+      <div class="badges" aria-label="Hlavní benefity">
+        <span class="badge">✅ Stabilní kvalita</span>
+        <span class="badge">🌿 ECO složení</span>
+        <span class="badge">🏭 Produkce &amp; balení</span>
+      </div>
+    </div>
+
+    <div class="product-img">
+      <img src="https://paintballs.cz/wp-content/uploads/2025/03/GATLING_production.jpg" alt="GATLING production">
+    </div>
+  </div>
+</section>
+
+<!-- PRICE LIST -->
+<section id="cenik">
+  <div class="container reveal price-wrap">
+    <h2 class="section-title">Ceník / nabídka</h2>
+
+    <p class="price-lead">
+      Paintballové kuličky vyrábíme pro komerční hřiště (teploty cca <b>-5 až +35 °C</b>).
+      100% ekologicky nezávadné (bez oleje). Ceny jsou včetně DPH.
+      Doprava zdarma při odběru nad <b>20 000 Kč</b>. Dodání obvykle do <b>3 dnů</b>.
+    </p>
+
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-head">
+          <h3>0.68cal – GATLING</h3>
+          <div class="chips" role="tablist" aria-label="Filtr 0.68cal">
+            <button class="chip hot is-toggle active" type="button" data-filter="summer" aria-pressed="true">
+              <span class="dot"></span> Letní
+            </button>
+            <button class="chip orange is-toggle" type="button" data-filter="winter" aria-pressed="false">
+              <span class="dot"></span> Zimní
+            </button>
+          </div>
+        </div>
+
+        <div class="price-lines" data-scope="68">
+          <div class="line" data-season="summer">
+            <div class="left">
+              <div class="name">GATLING letní 68cal – paleta 150 beden</div>
+              <div class="meta">1 bedna: 2 000 ks • Cena: <b>0,20 Kč/ks</b></div>
+            </div>
+            <div class="price">60 000 Kč<small>paleta</small></div>
+          </div>
+
+          <div class="line" data-season="summer">
+            <div class="left">
+              <div class="name">GATLING letní 68cal – paleta 25 beden</div>
+              <div class="meta">1 bedna: 2 000 ks • Cena: <b>0,28 Kč/ks</b></div>
+            </div>
+            <div class="price">14 000 Kč<small>paleta</small></div>
+          </div>
+
+          <div class="line" data-season="winter">
+            <div class="left">
+              <div class="name">GATLING zimní 68cal – paleta 150 beden</div>
+              <div class="meta">1 bedna: 2 000 ks • Cena: <b>0,24 Kč/ks</b></div>
+            </div>
+            <div class="price">72 000 Kč<small>paleta</small></div>
+          </div>
+
+          <div class="line" data-season="winter">
+            <div class="left">
+              <div class="name">GATLING zimní 68cal – paleta 25 beden</div>
+              <div class="meta">1 bedna: 2 000 ks • Cena: <b>0,29 Kč/ks</b></div>
+            </div>
+            <div class="price">14 000 Kč<small>paleta</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-head">
+          <h3>0.50cal – GATLING (celoroční)</h3>
+          <div class="chips">
+            <span class="chip hot"><span class="dot"></span> All-season</span>
+            <span class="chip"><span class="dot"></span> ECO</span>
+          </div>
+        </div>
+
+        <div class="price-lines">
+          <div class="line">
+            <div class="left">
+              <div class="name">GATLING celoroční 50cal – paleta 150 beden</div>
+              <div class="meta">1 bedna: 5 000 ks • Cena: <b>0,12 Kč/ks</b></div>
+            </div>
+            <div class="price">90 000 Kč<small>paleta</small></div>
+          </div>
+
+          <div class="line">
+            <div class="left">
+              <div class="name">GATLING celoroční 50cal – paleta 25 beden</div>
+              <div class="meta">1 bedna: 5 000 ks • Cena: <b>0,16 Kč/ks</b></div>
+            </div>
+            <div class="price">20 000 Kč<small>paleta</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <div><b>Minimální objednávka:</b> paleta (standardně 25 beden).</div>
+        <div class="note-list">
+          <div>• 68cal: bedna 2 000 ks</div>
+          <div>• 50cal: bedna 5 000 ks</div>
+          <div>• Pro přesnou nabídku a dostupnost nás kontaktujte.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:34px">
+      <a href="#kontakt" class="btn btn-primary">Poptat nabídku</a>
+      <a href="#kontakt" class="btn btn-ghost">Kontakt</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galerie">
+  <div class="container reveal">
+    <h2 class="section-title">Výroba &amp; Produkce</h2>
+
+    <div class="gallery-skeletons" id="gallery-skeletons" aria-hidden="true">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+
+    <div class="gallery-wrap">
+      <div class="gallery" id="gallery" style="display:none">
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/03/gal3.jpg" data-title="Výroba • linka">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/03/gal3.jpg" alt="Výroba – gal3">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/03/gal8.jpg" data-title="Výroba • detail">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/03/gal8.jpg" alt="Výroba – gal8">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/02/0.5cal_expxellow.jpg" data-title="0.50cal • test">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/02/0.5cal_expxellow.jpg" alt="0.50cal – exp yellow">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/03/gal10.jpg" data-title="Balení • palety">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/03/gal10.jpg" alt="Balení – gal10">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/03/gal9.jpg" data-title="Produkce • kontrola">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/03/gal9.jpg" alt="Produkce – gal9">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/03/gal7.jpg" data-title="Linka • proces">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/03/gal7.jpg" alt="Linka – gal7">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/03/gal1.jpg" data-title="Výroba • směs">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/03/gal1.jpg" alt="Výroba – gal1">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/03/gal11.jpg" data-title="Kvalita • detail">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/03/gal11.jpg" alt="Kvalita – gal11">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/03/gal6.jpg" data-title="Proces • výroba">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/03/gal6.jpg" alt="Proces – gal6">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/03/gal2.jpg" data-title="Výroba • zázemí">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/03/gal2.jpg" alt="Výroba – gal2">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/03/gal5.jpg" data-title="Balení • expedice">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/03/gal5.jpg" alt="Balení – gal5">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+        <div class="gallery-card">
+          <a href="https://paintballs.cz/wp-content/uploads/2021/03/gal4.jpg" data-title="Produkce • detail">
+            <img src="https://paintballs.cz/wp-content/uploads/2021/03/gal4.jpg" alt="Produkce – gal4">
+            <div class="gallery-overlay"><div class="hint">Klikni pro náhled</div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt" class="section-dark">
+  <div class="container reveal">
+    <h2 class="section-title">Kontakt</h2>
+
+    <div class="contact-grid">
+      <div class="card">
+        <h3>Paintballs.cz / Duing Distribution s.r.o.</h3>
+        <div class="contact-list">
+          <div class="row">
+            <div class="pill">📍</div>
+            <div class="text">
+              <div><strong>Radniční 910/73</strong></div>
+              <small>715 00 Ostrava, Česká republika</small>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="pill">✉️</div>
+            <div class="text copy">
+              <div>
+                <div><strong>info@paintballs.cz</strong></div>
+                <small>Email</small>
+              </div>
+              <button type="button" data-copy="info@paintballs.cz" aria-label="Zkopírovat email">Kopírovat</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="pill">📞</div>
+            <div class="text copy">
+              <div>
+                <div><strong>+420 732 273 560</strong></div>
+                <small>Telefon</small>
+              </div>
+              <button type="button" data-copy="+420 732 273 560" aria-label="Zkopírovat telefon">Kopírovat</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="pill">🧾</div>
+            <div class="text">
+              <div><strong>VAT number</strong></div>
+              <small class="mono">CZ02862701</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Bankovní údaje</h3>
+        <div class="contact-list">
+          <div class="row">
+            <div class="pill">CZK</div>
+            <div class="text">
+              <div><strong>264512878/0300</strong></div>
+              <small class="mono">IBAN: CZ5 4030 0000 0000 2645 12878 • SWIFT: CEKOCZPP</small>
+              <div class="copy" style="margin-top:10px">
+                <button type="button" data-copy="264512878/0300">Kopírovat účet</button>
+                <button type="button" data-copy="CZ5 4030 0000 0000 2645 12878">Kopírovat IBAN</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="pill">EUR</div>
+            <div class="text">
+              <div><strong>267389537/0300</strong></div>
+              <small class="mono">IBAN: CZ04 0300 0000 0002 6738 9537 • SWIFT: CEKOCZPP</small>
+              <div class="copy" style="margin-top:10px">
+                <button type="button" data-copy="267389537/0300">Kopírovat účet</button>
+                <button type="button" data-copy="CZ04 0300 0000 0002 6738 9537">Kopírovat IBAN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  © 2026 paintballs.cz – Production of paintballs 0.68 &amp; 0.50cal
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-inner">
+    <img src="" id="lightbox-img" alt="Náhled">
+    <div class="lb-controls">
+      <div class="lb-btn lb-prev" id="lb-prev" aria-label="Předchozí">‹</div>
+      <div class="lb-btn lb-next" id="lb-next" aria-label="Další">›</div>
+      <div class="lb-btn lb-close" id="lb-close" aria-label="Zavřít">✕</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Zkopírováno ✅</div>
+
+<script>
+/* ===== Reveal animation ===== */
+(() => {
+  const reveals = document.querySelectorAll(".reveal");
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("active"); });
+  }, {threshold: 0.12});
+  reveals.forEach(el=>io.observe(el));
+})();
+
+/* ===== Right side nav: active section highlight ===== */
+(() => {
+  const links = [...document.querySelectorAll(".side-nav a")];
+  const map = new Map(links.map(a => [a.dataset.target, a]));
+
+  const sections = ["top","vyroba","cenik","galerie","kontakt"]
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
+  const setActive = (id) => {
+    links.forEach(a=>a.classList.remove("active"));
+    const link = map.get(id);
+    if(link) link.classList.add("active");
+  };
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY < 200) { setActive("top"); return; }
+    let current = "";
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      if (window.scrollY >= sectionTop - 300) current = section.id;
+    });
+    if (current) setActive(current);
+  });
+
+  setActive("top");
+})();
+
+/* ===== Gallery animated loading (skeleton -> show) ===== */
+(() => {
+  const gallery = document.getElementById("gallery");
+  const skeletons = document.getElementById("gallery-skeletons");
+  const cards = [...document.querySelectorAll(".gallery-card")];
+
+  const imgs = [...gallery.querySelectorAll("img")];
+  let loaded = 0;
+
+  const done = () => {
+    skeletons.style.display = "none";
+    gallery.style.display = "grid";
+    cards.forEach((c, i) => setTimeout(()=>c.classList.add("loaded"), 70 * i));
+  };
+
+  if(imgs.length === 0){ done(); return; }
+
+  imgs.forEach(img => {
+    if(img.complete){
+      loaded++;
+      if(loaded === imgs.length) done();
+    } else {
+      img.addEventListener("load", () => { loaded++; if(loaded === imgs.length) done(); }, {once:true});
+      img.addEventListener("error", () => { loaded++; if(loaded === imgs.length) done(); }, {once:true});
+    }
+  });
+})();
+
+/* ===== Lightbox ===== */
+(() => {
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const btnPrev = document.getElementById("lb-prev");
+  const btnNext = document.getElementById("lb-next");
+  const btnClose = document.getElementById("lb-close");
+
+  const links = [...document.querySelectorAll(".gallery-card a")];
+  let index = 0;
+
+  const openAt = (i) => {
+    index = (i + links.length) % links.length;
+    lightboxImg.src = links[index].href;
+    lightbox.classList.add("active");
+    lightbox.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+  };
+
+  const close = () => {
+    lightbox.classList.remove("active");
+    lightbox.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+    lightboxImg.src = "";
+  };
+
+  const next = () => openAt(index + 1);
+  const prev = () => openAt(index - 1);
+
+  links.forEach((link, i) => link.addEventListener("click", (e) => { e.preventDefault(); openAt(i); }));
+  btnNext.addEventListener("click", next);
+  btnPrev.addEventListener("click", prev);
+  btnClose.addEventListener("click", close);
+  lightbox.addEventListener("click", (e) => { if(e.target === lightbox) close(); });
+
+  document.addEventListener("keydown", (e) => {
+    if(!lightbox.classList.contains("active")) return;
+    if(e.key === "Escape") close();
+    if(e.key === "ArrowRight") next();
+    if(e.key === "ArrowLeft") prev();
+  });
+})();
+
+/* ===== Copy buttons + toast ===== */
+(() => {
+  const toast = document.getElementById("toast");
+  let t;
+
+  const showToast = (msg="Zkopírováno ✅") => {
+    toast.textContent = msg;
+    toast.style.display = "block";
+    clearTimeout(t);
+    t = setTimeout(()=>toast.style.display="none", 1200);
+  };
+
+  document.querySelectorAll("button[data-copy]").forEach(btn=>{
+    btn.addEventListener("click", async () => {
+      const text = btn.getAttribute("data-copy") || "";
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("Zkopírováno ✅");
+      }catch(err){
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Zkopírováno ✅");
+      }
+    });
+  });
+})();
+
+/* ===== Price filter (68cal: Letní/Zimní) ===== */
+(() => {
+  const scope = document.querySelector('.price-lines[data-scope="68"]');
+  if(!scope) return;
+
+  const lines = [...scope.querySelectorAll('.line[data-season]')];
+  const toggles = [...document.querySelectorAll('.price-card .chips [data-filter]')];
+
+  const apply = (season) => {
+    lines.forEach(l => l.classList.toggle('is-hidden', l.getAttribute('data-season') !== season));
+  };
+
+  const setActive = (btn) => {
+    toggles.forEach(b => {
+      const active = (b === btn);
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  };
+
+  const defaultBtn = toggles.find(b => b.dataset.filter === 'summer') || toggles[0];
+  if(defaultBtn){ setActive(defaultBtn); apply(defaultBtn.dataset.filter); }
+
+  toggles.forEach(btn => btn.addEventListener('click', () => { setActive(btn); apply(btn.dataset.filter); }));
+})();
+</script>
+
+</body>
+</html>
