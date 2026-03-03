@@ -748,6 +748,104 @@ section::before{
   *{animation:none !important; transition:none !important}
   html{scroll-behavior:auto}
 }
+
+/* ===== Mobile polish (keep design, optimize for phones) ===== */
+@media (max-width: 600px){
+
+  /* base spacing */
+  .container{ width:92%; }
+  section{ padding:72px 0; }
+  .section-panel{ padding:18px; border-radius:20px; }
+
+  /* hero */
+  .hero{ min-height:auto; padding:86px 0 64px; }
+  .hero-inner{ grid-template-columns:1fr; gap:18px; }
+  .hero-content{ max-width:100%; }
+  .hero h1{ font-size:clamp(2.0rem, 9vw, 2.8rem); line-height:1.06; }
+  .hero p{ font-size:1.02rem; margin-bottom:22px; }
+
+  .hero-actions{ gap:10px; }
+  .btn{ padding:14px 18px; width:100%; }
+  .btn-primary, .btn-ghost{ justify-content:center; }
+
+  .hero-stats{ gap:10px; }
+  .stat{ min-width:0; width:100%; padding:12px 14px; border-radius:16px; }
+
+  .hero-media{ width:100%; justify-self:stretch; max-width:520px; }
+  .hero-media img{ width:100%; }
+
+  /* headings */
+  .section-title{ margin-bottom:34px; }
+
+  /* about */
+  .about-grid{ gap:22px; }
+  .about-text h2{ font-size:2rem; }
+  .product-img img{ height:260px; border-radius:18px; }
+
+  /* price list */
+  .price-lead{ margin:-18px auto 28px; font-size:.98rem; }
+  .price-card{ padding:16px; border-radius:18px; }
+  .price-head{ flex-direction:column; align-items:flex-start; gap:10px; }
+  .chips{ justify-content:flex-start; }
+
+  .line{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+    padding:12px;
+    border-radius:16px;
+  }
+  .line .price{ align-self:flex-end; }
+  .line .price small{ text-align:right; }
+
+  /* gallery */
+  .gallery, .gallery-skeletons{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  .gallery-card img{ height:220px; }
+
+  /* contact */
+  .contact-grid{ gap:16px; }
+  .card{ padding:18px; border-radius:18px; }
+  .row{ gap:10px; }
+  .pill{ min-width:40px; height:40px; border-radius:14px; }
+
+  .copy{
+    flex-wrap:wrap;
+    align-items:flex-start;
+  }
+  .copy button{
+    width:100%;
+    justify-content:center;
+  }
+
+  /* toast: safe & centered */
+  .toast{
+    left:50%;
+    bottom:14px;
+    max-width:92vw;
+    text-align:center;
+  }
+
+  /* lightbox: keep controls on-screen */
+  .lightbox{ padding:16px; }
+  .lightbox-inner{ max-width:100%; }
+  .lb-prev{ left:10px; }
+  .lb-next{ right:10px; }
+  .lb-close{ top:10px; right:10px; }
+
+  /* nicer tap behavior */
+  a, button{ -webkit-tap-highlight-color: transparent; }
+}
+
+/* iOS safe areas (notch) */
+@supports (padding: max(0px)) {
+  @media (max-width: 600px){
+    .toast{ bottom: max(14px, env(safe-area-inset-bottom)); }
+    .hero{ padding-top: max(86px, env(safe-area-inset-top)); }
+  }
+}
 </style>
 </head>
 
@@ -1282,4 +1380,4 @@ section::before{
 </script>
 
 </body>
-</html>
+  </html>
